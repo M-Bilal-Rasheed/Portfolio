@@ -32,7 +32,7 @@ h2 { font-size: clamp(40px, 6vw, 92px); font-stretch: 85%; letter-spacing: -.01e
 .nav-name { font-family: var(--display); font-weight: 800; font-size: 20px; }
 .nav-resume { justify-self: end; }
 
-.hero { position: relative; height: 100svh; min-height: 600px; overflow: clip; }
+.hero { background: linear-gradient(transparent 66%, var(--ink)), radial-gradient(circle at 50% 62%, #1d5058 0, #113238 24%, var(--ink) 56%); position: relative; height: 100svh; min-height: 520px; overflow: clip; }
 .stretch { display: flex; justify-content: space-between; }
 .stretch > span { display: block; flex: none; font-stretch: 100%; }
 .rings i { position: absolute; left: 50%; bottom: 0; width: var(--d); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; translate: -50% 42%; animation: orbit var(--t) linear infinite; }
