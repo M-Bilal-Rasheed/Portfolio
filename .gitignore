@@ -9,3 +9,7 @@ dist
 graphify-out/
 # source CV; the site serves public/Bilal-Rasheed-Resume.pdf
 *.docx
+# original camera photos; the site uses src/photos/
+/*.JPG
+/*.jpg
+/*.jpeg
