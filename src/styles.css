@@ -172,8 +172,8 @@ h2 { font-size: clamp(40px, 6vw, 92px); font-stretch: 85%; letter-spacing: -.01e
   .career h2 { text-align: left; margin-bottom: 56px; }
   .career-line { left: 10px; }
   .career ol { gap: 72px; padding-left: 44px; }
-  .career ol > li { grid-template-columns: 1fr; gap: 20px; }
-  .career-year { justify-self: start; text-align: left; }
+  .career ol > li { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .career-year { justify-self: start; text-align: left; font-size: min(18vw, 96px); }
   .cap { font-size: 14px; }
   .contact { display: block; }
   .contact-slot { height: 52vh; }
