@@ -126,7 +126,7 @@ h2 { font-size: clamp(40px, 6vw, 92px); font-stretch: 85%; letter-spacing: -.01e
 .stack-filter button:hover { border-color: var(--bone); }
 .stack-filter button[aria-pressed='true'] { background: var(--bone); border-color: var(--bone); color: var(--ink); }
 .count-note { min-height: 3em; font-size: 17px; line-height: 1.45; color: var(--mist); }
-.stack-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px 28px; padding-top: 5vh; border-top: 2px solid var(--ink); }
+.stack-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 48px 28px; padding-top: 5vh; border-top: 2px solid var(--ink); }
 .stack-col h3 { position: relative; padding-bottom: 20px; font-size: clamp(24px, 2vw, 32px); font-stretch: 85%; }
 .stack-col h3::before { content: ''; position: absolute; left: 0; bottom: 4px; width: 46%; height: 2px; background: currentColor; transition: width .5s var(--ease); }
 .stack-col:hover h3::before { width: 100%; }

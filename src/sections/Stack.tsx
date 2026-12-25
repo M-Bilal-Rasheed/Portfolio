@@ -41,7 +41,7 @@ export default function Stack() {
       <div className="stack-cols">
         {stack.map((g) => (
           <div className="stack-col" key={g.group}>
-            <h3>{g.short}</h3>
+            <h3>{g.group}</h3>
             <ul>
               {g.keys.map((k) => (
                 <li key={k.name} className={project && !k.used.includes(project) ? 'is-off' : ''}
