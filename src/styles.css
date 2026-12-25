@@ -33,16 +33,28 @@ h2 { font-size: clamp(40px, 6vw, 92px); font-stretch: 85%; letter-spacing: -.01e
 .nav-resume { justify-self: end; }
 
 .hero { position: relative; height: 100svh; min-height: 600px; overflow: clip; }
-.hero h1 { font-family: var(--display); font-weight: 900; }
 .stretch { display: flex; justify-content: space-between; }
 .stretch > span { display: block; flex: none; font-stretch: 100%; }
-.hero-name { position: absolute; left: var(--edge); right: var(--edge); top: 13svh; --max-size: 52svh; line-height: .84; color: var(--hot); letter-spacing: -.02em; }
-.hero-first, .hero-last { position: absolute; z-index: 2; font-stretch: 120%; font-weight: 700; line-height: 1; }
-.hero-first { left: var(--edge); bottom: 214px; font-size: clamp(24px, 3.4vw, 54px); }
-.hero-last { right: var(--edge); bottom: 40px; font-size: clamp(38px, 7vw, 116px); font-weight: 900; font-stretch: 100%; }
+.rings i { position: absolute; left: 50%; bottom: 0; width: var(--d); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; translate: -50% 42%; animation: orbit var(--t) linear infinite; }
+.rings i::before { content: ''; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--hot); }
+.rings i:first-child { --d: min(68vw, 118svh); --t: 38s; rotate: -40deg; }
+.rings i:last-child { --d: min(90vw, 154svh); --t: 64s; rotate: 30deg; animation-direction: reverse; }
+@keyframes orbit { to { transform: rotate(1turn); } }
+.hero-hello { position: absolute; z-index: 2; left: calc(var(--edge) + 8vw); top: 14svh; font: 800 clamp(30px, 3.4vw, 54px)/1 var(--display); font-stretch: 80%; }
+.hero-title { position: absolute; left: 50%; bottom: 5svh; width: min(54vw, 96svh); translate: -50% 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2svh; font: 900 100px/.76 var(--display); color: var(--hot); }
+.hero-title .stretch { --max-size: 27svh; }
+.hero-title .stretch:last-child { width: 88%; justify-self: center; }
+.hero-outline { z-index: 2; pointer-events: none; color: transparent; -webkit-text-stroke: 1.5px var(--hot); }
 .hero-slot { position: absolute; left: 50%; bottom: 0; height: min(78svh, 92vw); width: 40vw; translate: -50% 0; }
-.hero-role { position: absolute; z-index: 2; left: var(--edge); bottom: 112px; width: min(330px, 30vw); line-height: 1.4; }
-.hero-actions { position: absolute; z-index: 2; left: var(--edge); bottom: 40px; display: flex; gap: 10px; }
+.hero-links { position: absolute; z-index: 3; left: var(--edge); top: 50%; translate: 0 -50%; display: grid; gap: 12px; }
+.hero-links a { display: grid; place-items: center; width: 48px; height: 48px; border: 1.5px solid var(--line); border-radius: 50%; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.hero-links a:hover { background: var(--hot); border-color: var(--hot); color: var(--ink); }
+.hero-links svg { width: 20px; height: 20px; }
+.hero-links path:only-child { fill: currentColor; }
+.hero-links b { font: 800 19px/1 var(--body); }
+.hero-role { position: absolute; z-index: 3; right: var(--edge); top: 40svh; display: grid; gap: 14px; justify-items: start; }
+.hero-role svg { width: 28px; height: 28px; }
+.hero-role p { font: 800 clamp(22px, 2.1vw, 34px)/1.08 var(--display); font-stretch: 85%; }
 
 .about { min-height: 170vh; padding: 0 var(--edge); display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: start; }
 .about-slot { position: sticky; top: calc(100vh - min(86vh, 62vw)); height: min(86vh, 62vw); }
@@ -138,9 +150,6 @@ h2 { font-size: clamp(40px, 6vw, 92px); font-stretch: 85%; letter-spacing: -.01e
 @media (min-width: 800px) {
   .win:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: end; }
 }
-@media (max-width: 1240px) {
-  .hero::after { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: 46svh; background: linear-gradient(transparent, var(--ink) 62%); }
-}
 @media (max-width: 999px) {
   .sheet { grid-template-columns: 1fr; gap: 36px; padding: 64px var(--edge); }
   .sheet-shot { order: -1; }
@@ -158,13 +167,17 @@ h2 { font-size: clamp(40px, 6vw, 92px); font-stretch: 85%; letter-spacing: -.01e
   .nav { grid-template-columns: 1fr auto; padding-top: 12px; row-gap: 0; }
   .nav nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 12px; }
   .nav a { padding: 11px 0; }
-  .hero-name { top: 128px; }
-  .hero-slot { height: 62svh; width: 100%; bottom: 60px; }
-  .hero-first { bottom: 236px; }
-  .hero-last { bottom: 184px; right: auto; left: var(--edge); font-size: 13vw; }
-  .hero-role { bottom: 106px; width: auto; right: var(--edge); }
-  .hero-actions { bottom: 32px; right: var(--edge); }
-  .hero-actions .btn { flex: 1 1 auto; padding: 0 12px; }
+  .hero-hello { top: 124px; left: var(--edge); font-size: 34px; }
+  .hero-title { width: calc(100% - 2 * var(--edge)); bottom: 104px; gap: 12px; }
+  .hero-slot { height: min(54svh, 100vw); width: 100%; bottom: 72px; }
+  .rings i { bottom: 90px; }
+  .rings i:first-child { --d: 116vw; }
+  .rings i:last-child { --d: 168vw; }
+  .hero-links { top: auto; bottom: 26px; translate: none; grid-auto-flow: column; gap: 8px; }
+  .hero-links li:last-child { display: none; }
+  .hero-role { top: auto; bottom: 25px; }
+  .hero-role svg { display: none; }
+  .hero-role p { position: absolute; right: 0; bottom: calc(100svh - 192px - 25px); font-size: 22px; white-space: nowrap; text-align: right; }
   .about { display: block; min-height: 0; padding-top: 72px; padding-bottom: 40px; }
   .about-slot { display: none; }
   .about-text { position: relative; min-height: 0; }
@@ -179,6 +192,19 @@ h2 { font-size: clamp(40px, 6vw, 92px); font-stretch: 85%; letter-spacing: -.01e
   .contact-slot { height: 52vh; }
   .contact-text { padding-top: 24px; }
 }
+@media (max-width: 359px) {
+  .hero-links li:nth-child(3) { display: none; }
+}
+@media (min-width: 800px) and (max-aspect-ratio: 1) {
+  .hero-title { width: 90vw; }
+  .hero-slot { height: 84vw; }
+  .hero-role { top: 24svh; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+/* The outline clears off the portrait as the page starts to move. */
+@supports (animation-timeline: scroll()) {
+  .hero-outline { animation: clear linear both; animation-timeline: scroll(); animation-range: 40px 34vh; }
+  @keyframes clear { to { opacity: 0; } }
 }
