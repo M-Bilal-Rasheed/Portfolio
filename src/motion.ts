@@ -19,16 +19,12 @@ export function mountMotion() {
       gsap.fromTo(el, { fontStretch: '50%' }, { fontStretch: '150%', ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 40%', scrub: true } })
     })
   })
-  mm.add('(min-width: 1000px) and (min-height: 700px)', () => {
-    // Each project opens like a laptop lid, then sinks behind the next one.
-    const tracks = gsap.utils.toArray<HTMLElement>('.sheet-track')
-    tracks.forEach((track, i) => {
-      gsap.fromTo(track.querySelector('.sheet-shot'), { rotateX: 58, yPercent: 0 }, {
-        rotateX: 0, yPercent: 0, ease: 'none', scrollTrigger: { trigger: track, start: 'top 75%', end: 'top top', scrub: true },
-      })
-      if (i < tracks.length - 1) {
-        gsap.to(track.querySelector('.sheet'), { scale: 0.92, ease: 'none', scrollTrigger: { trigger: tracks[i + 1], start: 'top bottom', end: 'top top', scrub: true } })
-      }
+  mm.add('(min-width: 800px)', () => {
+    // Each laptop opens as it scrolls in and its phone slides up beside it.
+    gsap.utils.toArray<HTMLElement>('.job-stage').forEach((stage) => {
+      const scrollTrigger = { trigger: stage, start: 'top 95%', end: 'top 30%', scrub: true }
+      gsap.fromTo(stage.querySelector('.laptop-lid'), { rotateX: -72 }, { rotateX: 0, ease: 'none', scrollTrigger })
+      gsap.fromTo(stage.querySelector('.phone'), { yPercent: 70 }, { yPercent: 0, ease: 'none', scrollTrigger })
     })
   })
   document.fonts.ready.then(() => ScrollTrigger.refresh())

@@ -1,91 +1,57 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { Plus } from 'lucide-react'
 import { projects, type ProjectId } from '../data'
 import { stack, type Tech } from '../stack'
 
 const all = stack.flatMap((g) => g.keys)
-const nameOf = (id: ProjectId) => projects.find((p) => p.id === id)!.name
+const builds = ['AI support chat', 'Real-time messaging', 'Online stores', 'Answers from your documents', 'Card payments', 'Dashboards']
 
-function Mark({ tech, size }: { tech: Tech; size: number }) {
-  if (tech.logo) {
-    return <svg viewBox="0 0 24 24" width={size} height={size} fill={`#${tech.logo.hex}`} aria-hidden="true"><path d={tech.logo.path} /></svg>
-  }
+function Mark({ tech }: { tech: Tech }) {
+  if (tech.logo) return <svg viewBox="0 0 24 24" fill={`#${tech.logo.hex}`} aria-hidden="true"><path d={tech.logo.path} /></svg>
   const Icon = tech.icon!
-  return <Icon size={size} strokeWidth={2} aria-hidden="true" />
+  return <Icon strokeWidth={2} aria-hidden="true" />
 }
 
 export default function Stack() {
-  const [active, setActive] = useState<Tech>(all.find((k) => k.name === 'React.js')!)
   const [project, setProject] = useState<ProjectId | null>(null)
-  const deck = useRef<HTMLDivElement>(null)
-  const last = useRef<Tech | null>(null)
-
-  // Typing a letter presses the next key that starts with it.
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || !/^[a-z]$/i.test(e.key)) return
-      const r = deck.current!.getBoundingClientRect()
-      if (r.top > innerHeight * 0.7 || r.bottom < innerHeight * 0.3) return
-      const hits = all.filter((k) => k.name[0].toLowerCase() === e.key.toLowerCase())
-      if (!hits.length) return
-      const next = hits[(hits.indexOf(last.current!) + 1) % hits.length]
-      last.current = next
-      setProject(null)
-      setActive(next)
-    }
-    addEventListener('keydown', down)
-    return () => removeEventListener('keydown', down)
-  }, [])
-
-  const tilt = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse') return
-    const r = e.currentTarget.getBoundingClientRect()
-    deck.current!.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 5}deg`)
-    deck.current!.style.setProperty('--rx', `${9 - ((e.clientY - r.top) / r.height - 0.5) * 6}deg`)
-  }
+  const [over, setOver] = useState<Tech | null>(null)
+  const shown = project ? all.filter((k) => k.used.includes(project)) : all
+  const label = project ? `used in ${projects.find((p) => p.id === project)!.name}` : 'skills in my kit'
 
   return (
     <section className="stack" id="stack">
-      <div className="stack-head">
-        <h2>The keys I build with</h2>
-        <div className="stack-filter" role="group" aria-label="Show the keys used in a project">
-          <span>Used in</span>
-          {projects.map((p) => (
-            <button key={p.id} type="button" aria-pressed={project === p.id} onClick={() => setProject(project === p.id ? null : p.id)}>
-              {p.name}
-            </button>
-          ))}
+      <div className="strip" aria-hidden="true">
+        <div className="strip-run">
+          {[0, 1].map((n) => <span key={n}>{[...builds, ...builds].map((b, i) => <b key={i}>{b}<Plus /></b>)}</span>)}
         </div>
       </div>
-      <div className="deck-stage" onPointerMove={tilt}>
-        <div className="deck" ref={deck}>
-          <div className="screen" aria-live="polite">
-            <span className="screen-mark"><Mark tech={active} size={40} /></span>
-            <strong>{active.name}</strong>
-            <span className="screen-does">{active.does}</span>
-            <span className="screen-used">{active.used.length ? `In ${active.used.map(nameOf).join(', ')}` : ''}</span>
+      <div className="stack-head">
+        <h2>Technical<br />skills</h2>
+        <div className="count">
+          <p aria-live="polite"><strong key={shown.length}>{shown.length}</strong><span>{label}</span></p>
+          <div className="stack-filter" role="group" aria-label="Show the skills used in a project">
+            <button type="button" aria-pressed={!project} onClick={() => setProject(null)}>All</button>
+            {projects.map((p) => (
+              <button key={p.id} type="button" aria-pressed={project === p.id} onClick={() => setProject(p.id)}>{p.name}</button>
+            ))}
           </div>
-          {stack.map((g) => (
-            <div className="row" key={g.group} role="group" aria-label={g.group}>
-              <span className="row-name" aria-hidden="true">{g.short}</span>
-              <div className="row-keys">
-                {g.keys.map((k) => {
-                  const down = project ? k.used.includes(project) : active === k
-                  return (
-                    <button
-                      key={k.name} type="button" aria-pressed={down}
-                      className={`key${down ? ' is-down' : ''}${project && !down ? ' is-off' : ''}`}
-                      onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(k)}
-                      onFocus={() => setActive(k)}
-                      onClick={() => { setProject(null); setActive(k) }}
-                    >
-                      <span className="cap"><Mark tech={k} size={30} /><span>{k.name}</span></span>
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
+          <p className="count-note">{over ? `${over.name}: ${over.does}` : 'Tap or point at a skill to see what it does.'}</p>
         </div>
+      </div>
+      <div className="stack-cols">
+        {stack.map((g) => (
+          <div className="stack-col" key={g.group}>
+            <h3>{g.short}</h3>
+            <ul>
+              {g.keys.map((k) => (
+                <li key={k.name} className={project && !k.used.includes(project) ? 'is-off' : ''}
+                  onPointerEnter={() => setOver(k)} onPointerLeave={(e) => e.pointerType === 'mouse' && setOver(null)}>
+                  <i><Mark tech={k} /></i>{k.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   )

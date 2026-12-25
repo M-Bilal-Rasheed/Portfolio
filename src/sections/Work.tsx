@@ -1,25 +1,30 @@
+import { ArrowUpRight } from 'lucide-react'
+import StretchWord from '../StretchWord'
 import { projects } from '../data'
 
 export default function Work() {
   return (
-    <section className="work" id="work" aria-labelledby="work-title">
-      <div className="work-intro"><h2 id="work-title">Three products, live on the web</h2></div>
-      {projects.map((p) => (
-        <div className="sheet-track" key={p.id}>
-          <article className={`sheet sheet-${p.id}`}>
-            <div className="sheet-text">
-              <h3>{p.name}</h3>
-              <p className="sheet-kind">{p.kind}</p>
-              <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-              <p className="sheet-stack">{p.stack}</p>
-              <a className="btn" href={p.url} target="_blank" rel="noreferrer">Open {p.name}</a>
-            </div>
-            <a className="sheet-shot" href={p.url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-              <img src={`/work/${p.id}.jpg`} alt="" width="1440" height="900" loading="lazy" />
+    <section className="work" id="work">
+      <h2 className="work-title"><StretchWord text="PROJECTS" /></h2>
+      <div className="work-grid">
+        {projects.map((p) => (
+          <article className={`job job-${p.id}`} key={p.id}>
+            <a className="job-stage" href={p.url} target="_blank" rel="noreferrer" aria-label={`Open ${p.name}`}>
+              <span className="laptop">
+                <span className="laptop-lid"><img src={`/work/${p.id}.webp`} alt="" loading="lazy" /></span>
+                <span className="laptop-base" />
+              </span>
+              <span className="phone"><img src={`/work/${p.id}-phone.webp`} alt="" loading="lazy" /></span>
+              <span className="job-open"><ArrowUpRight aria-hidden="true" /></span>
             </a>
+            <div className="job-head">
+              <div><h3>{p.name}</h3><p className="job-kind">{p.kind}</p></div>
+              <ul className="job-tags" aria-label="Built with">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+            <ul className="job-points">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
           </article>
-        </div>
-      ))}
+        ))}
+      </div>
     </section>
   )
 }

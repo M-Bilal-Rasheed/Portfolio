@@ -8,11 +8,11 @@ The personal site of Muhammad Bilal Rasheed, a full stack and AI developer in Ka
 
 - **A 3D figure that travels with you.** It turns to the cursor, moves through the page and dissolves into the career timeline. Add a portrait photo and the figure becomes that photo.
 - **Stretching headline.** The letters widen near the pointer and their neighbours give up the room.
-- **Projects** that open like a laptop lid, each in its own colour, linked to the live app.
-- **A tech stack you can read.** Every skill is a labelled key with its real logo. Hover, tap or type a letter to press one, or pick a project to see which keys built it.
+- **Projects on real devices.** Each laptop opens on scroll, and pointing at a project scrolls the live page inside the laptop and phone.
+- **Skills you can read.** Every skill has its name and real logo. Pick a project to see which skills built it.
 - Works on phones and tablets, and respects the reduced motion setting.
 
-![Tech stack keyboard](screenshots/stack.jpg)
+![Technical skills](screenshots/stack.jpg)
 ![Project](screenshots/project.jpg)
 
 ## Tech stack
@@ -39,7 +39,7 @@ Put images in `src/photos/`:
 ```
 src/
   data.ts          text, links, projects and timeline
-  stack.ts         the skills on the keyboard
+  stack.ts         the skills and the projects that use them
   figure.ts        the Three.js figure
   motion.ts        smooth scroll and scroll animations
   StretchWord.tsx  the stretching headline

@@ -41,12 +41,12 @@ export const timeline = [
 
 export type ProjectId = 'webchat' | 'messageme' | 'forever'
 export const projects: {
-  id: ProjectId; name: string; kind: string; url: string; stack: string; points: string[]
+  id: ProjectId; name: string; kind: string; url: string; tags: string[]; points: string[]
 }[] = [
   {
     id: 'webchat', name: 'WebChat', kind: 'AI website support assistant',
     url: 'https://web-chat-snowy-theta.vercel.app',
-    stack: 'FastAPI, PostgreSQL with pgvector, LangChain, vanilla JS, Vercel',
+    tags: ['FastAPI', 'PostgreSQL + pgvector', 'LangChain', 'Vanilla JS', 'Vercel'],
     points: [
       'Answers visitors from the owner’s own pages and documents, with a source link on every reply (RAG with pgvector and fastembed).',
       'Hands the chat to a person live over WebSockets, with a polling fallback.',
@@ -57,7 +57,7 @@ export const projects: {
   {
     id: 'messageme', name: 'MessageMe', kind: 'Real-time chat application',
     url: 'https://message-me-brown.vercel.app',
-    stack: 'React 19, Tailwind, Zustand, Node.js, Express, MongoDB, Socket.IO, Clerk',
+    tags: ['React 19', 'Tailwind', 'Zustand', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Clerk'],
     points: [
       'One-to-one messaging in real time, with online presence and media sharing through ImageKit.',
       'Clerk sign-in, synced to MongoDB by signed webhooks, with token checks on every API.',
@@ -68,7 +68,7 @@ export const projects: {
   {
     id: 'forever', name: 'Forever', kind: 'Full stack clothing store',
     url: 'https://e-commerce-website-frontend-nine.vercel.app/',
-    stack: 'React, Tailwind, Node.js, Express, MongoDB, Stripe, Cloudinary',
+    tags: ['React', 'Tailwind', 'Node.js', 'Express', 'MongoDB', 'Stripe', 'Cloudinary'],
     points: [
       'A MERN store for men’s, women’s and kids’ clothing.',
       'Category and type filters, price sorting and a live shopping cart.',
