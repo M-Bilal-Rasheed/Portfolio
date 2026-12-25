@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env*.local
+*.log
+*.tsbuildinfo
+.claude/
+.vercel
+graphify-out/
+# source CV; the site serves public/Bilal-Rasheed-Resume.pdf
+*.docx
