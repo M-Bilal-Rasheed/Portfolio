@@ -76,3 +76,8 @@ export const projects: {
     ],
   },
 ]
+
+export const wins = [
+  { title: '1st place, AgentHack 2026', text: 'Won the hackathon with Team Teen Haseen.' },
+  { title: 'Winner, IEEE Hackathon', text: 'Won the hackathon with Team BuildandDebug.' },
+]

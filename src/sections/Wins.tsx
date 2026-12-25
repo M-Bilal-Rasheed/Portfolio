@@ -1,18 +1,13 @@
 import StretchWord from '../StretchWord'
-import { gallery } from '../data'
+import { gallery, wins } from '../data'
 
 export default function Wins() {
   return (
     <>
       <section className="wins" id="wins">
-        <h2>Two hackathons, two wins</h2>
-        <div className="win">
-          <StretchWord text="AGENTHACK" />
-          <p><strong>1st place, AgentHack 2026</strong> with Team Teen Haseen</p>
-        </div>
-        <div className="win">
-          <StretchWord text="IEEE" />
-          <p><strong>Winner, IEEE Hackathon</strong> with Team BuildandDebug</p>
+        <h2 className="banner"><StretchWord text="ACHIEVEMENTS" /></h2>
+        <div className="wins-list">
+          {wins.map((w) => <article key={w.title}><h3>{w.title}</h3><p>{w.text}</p></article>)}
         </div>
       </section>
       {gallery.length > 0 && (

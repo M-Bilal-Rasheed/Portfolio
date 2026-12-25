@@ -5,7 +5,7 @@ import { projects } from '../data'
 export default function Work() {
   return (
     <section className="work" id="work">
-      <h2 className="work-title"><StretchWord text="PROJECTS" /></h2>
+      <h2 className="banner"><StretchWord text="PROJECTS" /></h2>
       <div className="work-grid">
         {projects.map((p) => (
           <article className={`job job-${p.id}`} key={p.id}>
