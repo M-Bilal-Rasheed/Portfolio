@@ -4,6 +4,7 @@ import { mountMotion } from './motion'
 import About from './sections/About'
 import Career from './sections/Career'
 import Hero, { Nav } from './sections/Hero'
+import Work from './sections/Work'
 
 export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -19,7 +20,7 @@ export default function App() {
       <canvas ref={canvas} className="figure" aria-hidden="true" />
       <Nav />
       <main>
-        <Hero /><About /><Career />
+        <Hero /><About /><Career /><Work />
       </main>
     </>
   )
