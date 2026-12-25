@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { portrait } from './data'
 import { mountMotion } from './motion'
 import About from './sections/About'
+import Career from './sections/Career'
 import Hero, { Nav } from './sections/Hero'
 
 export default function App() {
@@ -18,7 +19,7 @@ export default function App() {
       <canvas ref={canvas} className="figure" aria-hidden="true" />
       <Nav />
       <main>
-        <Hero /><About />
+        <Hero /><About /><Career />
       </main>
     </>
   )
