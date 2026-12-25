@@ -5,6 +5,7 @@ import About from './sections/About'
 import Career from './sections/Career'
 import Hero, { Nav } from './sections/Hero'
 import Stack from './sections/Stack'
+import Wins from './sections/Wins'
 import Work from './sections/Work'
 
 export default function App() {
@@ -21,7 +22,7 @@ export default function App() {
       <canvas ref={canvas} className="figure" aria-hidden="true" />
       <Nav />
       <main>
-        <Hero /><About /><Career /><Work /><Stack />
+        <Hero /><About /><Career /><Work /><Stack /><Wins />
       </main>
     </>
   )
